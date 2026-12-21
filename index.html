@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRA TRADING AI</title>
+<style>
+*{box-sizing:border-box}
+body{background:#080f1c;color:#fff;font-family:Arial;margin:0;padding:16px}
+h1{color:#38bdf8;font-size:25px}
+.card{background:#131e30;border:1px solid #26354b;border-radius:14px;padding:16px;margin:12px 0}
+small{color:#94a3b8}
+h2{color:#38bdf8}
+button,input,select{padding:12px;border-radius:8px;margin:5px 0;width:100%;font-size:16px}
+input,select{background:#1e293b;color:white;border:1px solid #475569}
+button{background:#2563eb;color:white;border:0}
+.buy{background:#15803d}
+.sell{background:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:10px 4px;border-bottom:1px solid #334155}
+</style>
+</head>
+<body>
+<h1>ASTRA TRADING AI 1.0</h1>
+<small>MULTIMERCADO | SIMULACION</small>
+
+<div class="card">
+<small>Patrimonio cripto</small>
+<h2 id="balance">USD 40.00</h2>
+<p id="ars">ARS: sin cotizacion</p>
+<p id="profit">Rendimiento: 0%</p>
+<p id="cash"></p>
+<label>ARS por USD (manual)</label>
+<input id="rate" type="number" min="0"
+placeholder="Ingresar cotizacion">
+</div>
+
+<div class="card">
+<h3>Mercados</h3>
+<p>Criptomonedas: USD 40 iniciales</p>
+<p>Forex: USD 40 reservados</p>
+<p>Acciones: USD 40 reservados</p>
+<p>CEDEAR: USD 40 reservados</p>
+<p>ETF: USD 40 reservados</p>
+<p>ADR: USD 40 reservados</p>
+<small>Solo cripto habilitado en esta version.</small>
+</div>
+
+<div class="card">
+<h3>Precios de mercado</h3>
+<p id="status">Consultando precios...</p>
+<table>
+<thead><tr><th>Activo</th><th>USD</th><th>24h</th></tr></thead>
+<tbody id="prices"></tbody>
+</table>
+<button onclick="refresh()">Actualizar precios</button>
+</div>
+
+<div class="card">
+<h3>Trading simulado</h3>
+<select id="asset"></select>
+<input id="amount" type="number" min="0"
+placeholder="Importe en USD">
+<button class="buy" onclick="trade(true)">Comprar</button>
+<button class="sell" onclick="trade(false)">Vender</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>Posiciones abiertas</h3>
+<div id="positions"></div>
+</div>
+
+<div class="card">
+<h3>Historial de operaciones</h3>
+<div id="history"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const coins={
+bitcoin:"BTC",ethereum:"ETH",
+solana:"SOL",ripple:"XRP",
+dogecoin:"DOGE",cardano:"ADA",
+binancecoin:"BNB",chainlink:"LINK",
+avalanche-2:"AVAX"
+};
+</script>
+<script>
+// Universo inicial de criptomonedas
+</script>
+</body>
+</html>
