@@ -3,92 +3,304 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASTRA TRADING AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA TRADING AI 1.1</title>
 <style>
 *{box-sizing:border-box}
-body{background:#080f1c;color:#fff;font-family:Arial;margin:0;padding:16px}
-h1{color:#38bdf8;font-size:25px}
-.card{background:#131e30;border:1px solid #26354b;border-radius:14px;padding:16px;margin:12px 0}
+body{background:#080f1c;color:white;font-family:Arial;margin:0;padding:16px}
+h1,h2{color:#38bdf8}
+h1{font-size:25px}
+section{background:#131e30;border:1px solid #334155;border-radius:15px;padding:16px;margin:12px 0}
 small{color:#94a3b8}
-h2{color:#38bdf8}
-button,input,select{padding:12px;border-radius:8px;margin:5px 0;width:100%;font-size:16px}
-input,select{background:#1e293b;color:white;border:1px solid #475569}
-button{background:#2563eb;color:white;border:0}
-.buy{background:#15803d}
-.sell{background:#b91c1c}
+button{width:100%;padding:14px;border:0;border-radius:9px;color:white;background:#2563eb;font-size:16px;margin:5px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px 4px;border-bottom:1px solid #334155}
+td,th{text-align:left;padding:12px 3px;border-bottom:1px solid #334155}
+.green{color:#4ade80}
+.red{color:#f87171}
 </style>
 </head>
 <body>
-<h1>ASTRA TRADING AI 1.0</h1>
-<small>MULTIMERCADO | SIMULACION</small>
-
-<div class="card">
+<h1>ASTRA TRADING AI 1.1</h1>
+<small>PAPER TRADING | SIN DINERO REAL</small>
+<section>
 <small>Patrimonio cripto</small>
 <h2 id="balance">USD 40.00</h2>
-<p id="ars">ARS: sin cotizacion</p>
+<p id="ars">ARS: consultando...</p>
 <p id="profit">Rendimiento: 0%</p>
-<p id="cash"></p>
-<label>ARS por USD (manual)</label>
-<input id="rate" type="number" min="0"
-placeholder="Ingresar cotizacion">
-</div>
-
-<div class="card">
+<p id="cash">Disponible: USD 40</p>
+<p id="dollar"></p>
+</section>
+<section>
+<h3>Motor automatico</h3>
+<p id="bot">DETENIDO</p>
+<button style="background:#15803d" onclick="start()">Activar bot</button>
+<button style="background:#b91c1c" onclick="stop()">Detener bot</button>
+<p id="signal">Esperando datos...</p>
+<small>Estrategia experimental de momentum. Solo compras al contado. Sin apalancamiento.</small>
+</section>
+<section>
 <h3>Mercados</h3>
-<p>Criptomonedas: USD 40 iniciales</p>
-<p>Forex: USD 40 reservados</p>
-<p>Acciones: USD 40 reservados</p>
-<p>CEDEAR: USD 40 reservados</p>
-<p>ETF: USD 40 reservados</p>
-<p>ADR: USD 40 reservados</p>
-<small>Solo cripto habilitado en esta version.</small>
-</div>
-
-<div class="card">
-<h3>Precios de mercado</h3>
-<p id="status">Consultando precios...</p>
+<p>Cripto: USD 40 - Habilitado</p>
+<p>Forex: USD 40 - Pendiente</p>
+<p>Acciones: USD 40 - Pendiente</p>
+<p>CEDEAR: USD 40 - Pendiente</p>
+<p>ETF: USD 40 - Pendiente</p>
+<p>ADR: USD 40 - Pendiente</p>
+</section>
+<section>
+<h3>Cotizaciones reales</h3>
+<p id="status">Consultando...</p>
 <table>
-<thead><tr><th>Activo</th><th>USD</th><th>24h</th></tr></thead>
+<thead>
+<tr><th>Activo</th><th>USD</th><th>24h</th></tr>
+</thead>
 <tbody id="prices"></tbody>
 </table>
 <button onclick="refresh()">Actualizar precios</button>
-</div>
-
-<div class="card">
-<h3>Trading simulado</h3>
-<select id="asset"></select>
-<input id="amount" type="number" min="0"
-placeholder="Importe en USD">
-<button class="buy" onclick="trade(true)">Comprar</button>
-<button class="sell" onclick="trade(false)">Vender</button>
-<p id="message"></p>
-</div>
-
-<div class="card">
+</section>
+<section>
 <h3>Posiciones abiertas</h3>
-<div id="positions"></div>
-</div>
-
-<div class="card">
+<div id="positions">Sin posiciones</div>
+</section>
+<section>
+<h3>Estadisticas</h3>
+<p id="count">Operaciones: 0</p>
+<p id="wins">Ventas positivas: 0</p>
+<p id="losses">Ventas negativas: 0</p>
+<p id="fees">Comisiones: USD 0</p>
+<p id="realized">Resultado realizado: USD 0</p>
+</section>
+<section>
 <h3>Historial de operaciones</h3>
-<div id="history"></div>
-</div>
-
+<div id="history">Sin operaciones</div>
+</section>
 <script>
 const $=id=>document.getElementById(id);
 const coins={
-bitcoin:"BTC",ethereum:"ETH",
-solana:"SOL",ripple:"XRP",
-dogecoin:"DOGE",cardano:"ADA",
-binancecoin:"BNB",chainlink:"LINK",
-avalanche-2:"AVAX"
+bitcoin:"BTC",
+ethereum:"ETH",
+solana:"SOL",
+ripple:"XRP",
+dogecoin:"DOGE",
+cardano:"ADA",
+binancecoin:"BNB",
+chainlink:"LINK",
+"avalanche-2":"AVAX"
 };
-</script>
-<script>
-// Universo inicial de criptomonedas
+const fee=0.001;
+const slip=0.0005;
+let state;
+try{
+state=JSON.parse(localStorage.getItem("astra11"));
+}catch(e){}
+state=state||{
+cash:40,
+hold:{},
+history:[],
+fees:0,
+wins:0,
+losses:0,
+realized:0,
+cooldown:{}
+};
+let active=false;
+let prices={};
+let updated=0;
+let busy=false;
+let dollar=0;
+let samples={};
+const money=n=>Number(n).toFixed(2);
+function save(){
+try{
+localStorage.setItem("astra11",JSON.stringify(state));
+}catch(e){
+$("signal").textContent="No se pudo guardar el historial.";
+}
+}
+function start(){
+active=true;
+$("bot").textContent="ACTIVO - SIMULACION";
+$("bot").className="green";
+$("signal").textContent="Buscando oportunidades...";
+refresh();
+}
+function stop(){
+active=false;
+$("bot").textContent="DETENIDO";
+$("bot").className="red";
+$("signal").textContent="Motor detenido. Posiciones conservadas.";
+}
+async function getDollar(){
+try{
+const r=await fetch("https://dolarapi.com/v1/dolares/bolsa");
+if(!r.ok)throw Error();
+const d=await r.json();
+if(!(Number(d.venta)>0))throw Error();
+dollar=Number(d.venta);
+$("dollar").textContent="Dolar MEP venta: $"+money(dollar);
+}catch(e){
+dollar=0;
+$("dollar").textContent="Dolar MEP no disponible";
+}
+render();
+}
+async function refresh(){
+if(busy)return;
+busy=true;
+try{
+const url="https://api.coingecko.com/api/v3/simple/price?ids="+Object.keys(coins).join(",")+"&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true";
+const r=await fetch(url);
+if(!r.ok)throw Error("HTTP "+r.status);
+const d=await r.json();
+const now=Date.now();
+for(const k of Object.keys(coins)){
+if(!(Number(d[k]?.usd)>0))throw Error("Datos incompletos");
+if(!d[k].last_updated_at||now-d[k].last_updated_at*1000>300000)throw Error("Precios atrasados");
+}
+prices=d;
+updated=now;
+$("status").textContent="CoinGecko: "+new Date().toLocaleTimeString();
+$("prices").innerHTML=Object.keys(coins).map(k=>{
+const p=prices[k];
+const change=Number(p.usd_24h_change);
+return `<tr><td>${coins[k]}</td><td>$${Number(p.usd).toPrecision(6)}</td><td class="${change>=0?"green":"red"}">${Number.isFinite(change)?money(change)+"%":"N/D"}</td></tr>`;
+}).join("");
+for(const k of Object.keys(coins)){
+samples[k]=samples[k]||[];
+const a=samples[k];
+const t=prices[k].last_updated_at;
+if(!a.length||a[a.length-1].t!==t){
+a.push({p:prices[k].usd,t:t});
+if(a.length>20)a.shift();
+}
+}
+if(active)strategy();
+render();
+}catch(e){
+updated=0;
+prices={};
+$("prices").innerHTML="";
+$("status").textContent="Precios no disponibles: "+e.message;
+$("signal").textContent="Operaciones suspendidas hasta recuperar datos.";
+render();
+}finally{
+busy=false;
+}
+}
+function buy(k){
+const amount=10;
+if(state.cash<amount||state.hold[k])return;
+const p=prices[k].usd*(1+slip);
+const f=amount*fee;
+state.cash-=amount;
+state.fees+=f;
+state.hold[k]={
+qty:(amount-f)/p,
+cost:amount,
+entry:p,
+time:Date.now()
+};
+log("COMPRA "+coins[k]+" | USD "+money(amount)+" | Precio "+p.toPrecision(6));
+}
+function sell(k,reason){
+const h=state.hold[k];
+if(!h)return;
+const gross=h.qty*prices[k].usd*(1-slip);
+const f=gross*fee;
+const net=gross-f;
+const result=net-h.cost;
+state.cash+=net;
+state.fees+=f;
+state.realized+=result;
+if(result>0)state.wins++;
+else if(result<0)state.losses++;
+delete state.hold[k];
+state.cooldown[k]=Date.now()+900000;
+log("VENTA "+coins[k]+" | "+reason+" | Resultado USD "+money(result));
+}
+function log(t){
+state.history.push(new Date().toLocaleString()+" | "+t);
+save();
+}
+function strategy(){
+if(!updated||Date.now()-updated>120000)return;
+for(const k of Object.keys(state.hold)){
+const h=state.hold[k];
+const net=h.qty*prices[k].usd*(1-slip)*(1-fee);
+const ret=(net/h.cost-1)*100;
+if(ret>=2)sell(k,"Toma de ganancias");
+else if(ret<=-1.5)sell(k,"Control de perdida");
+}
+if(Object.keys(state.hold).length>=3){
+$("signal").textContent="Monitoreando posiciones abiertas";
+return;
+}
+const candidates=[];
+for(const k of Object.keys(coins)){
+const a=samples[k];
+if(a.length<6||state.hold[k])continue;
+if(a[a.length-1].t-a[a.length-6].t<240)continue;
+if(Date.now()<(state.cooldown[k]||0))continue;
+const recent=a.slice(-6);
+const avg=recent.slice(0,5).reduce((s,x)=>s+x.p,0)/5;
+const momentum=(recent[5].p/avg-1)*100;
+if(momentum>0.4&&prices[k].usd_24h_change>0){
+candidates.push({k,momentum});
+}
+}
+candidates.sort((a,b)=>b.momentum-a.momentum);
+if(candidates.length&&state.cash>=10){
+buy(candidates[0].k);
+$("signal").textContent="Entrada simulada: "+coins[candidates[0].k];
+}else{
+$("signal").textContent="Analizando mercado. Esperando senal valida.";
+}
+}
+function render(){
+let total=state.cash;
+let valid=true;
+const rows=[];
+for(const [k,h] of Object.entries(state.hold)){
+const p=prices[k]?.usd;
+if(!p){
+valid=false;
+rows.push(coins[k]+" | Sin precio actualizado");
+continue;
+}
+const value=h.qty*p;
+total+=value;
+const ret=(value/h.cost-1)*100;
+rows.push(coins[k]+" | USD "+money(value)+" | "+money(ret)+"%");
+}
+$("balance").textContent=valid?"USD "+money(total):"Sin valoracion";
+$("cash").textContent="Disponible: USD "+money(state.cash);
+$("profit").textContent=valid?"Rendimiento: "+money((total/40-1)*100)+"%":"Rendimiento no disponible";
+$("ars").textContent=valid&&dollar?"ARS "+money(total*dollar):"ARS: sin cotizacion";
+$("positions").textContent="";
+for(const row of rows){
+const p=document.createElement("p");
+p.textContent=row;
+$("positions").appendChild(p);
+}
+if(!rows.length)$("positions").textContent="Sin posiciones";
+$("count").textContent="Operaciones: "+state.history.length;
+$("wins").textContent="Ventas positivas: "+state.wins;
+$("losses").textContent="Ventas negativas: "+state.losses;
+$("fees").textContent="Comisiones: USD "+money(state.fees);
+$("realized").textContent="Resultado realizado: USD "+money(state.realized);
+$("history").textContent="";
+for(const row of state.history.slice(-100).reverse()){
+const p=document.createElement("p");
+p.textContent=row;
+$("history").appendChild(p);
+}
+if(!state.history.length)$("history").textContent="Sin operaciones";
+}
+render();
+refresh();
+getDollar();
+setInterval(refresh,60000);
+setInterval(getDollar,300000);
 </script>
 </body>
 </html>
